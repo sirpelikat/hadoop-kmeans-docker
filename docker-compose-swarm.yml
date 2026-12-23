@@ -65,6 +65,25 @@ services:
           cpus: "1.0"
           memory: 2G
 
+  worker3:
+    image: cst435-hadoop-python:3.3.6
+    hostname: worker3
+    environment:
+      - HADOOP_ROLE=worker
+    networks:
+      - hadoop-overlay
+    deploy:
+      replicas: 1
+      endpoint_mode: dnsrr
+      placement:
+        constraints:
+          - node.role == worker
+        max_replicas_per_node: 1
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 2G
+
 networks:
   hadoop-overlay:
     driver: overlay
