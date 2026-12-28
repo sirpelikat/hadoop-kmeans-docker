@@ -6,7 +6,7 @@ no header, no ID and no cluster label. Example for D = 4:
     23.481920,71.003415,45.920013,8.557102
 
 Usage:
-    python3 generate_data.py                # 1,000,000 points -> data/input.txt
+    python3 generate_data.py                # 10,000,000 points -> data/input.txt
     python3 generate_data.py --n 5000000    # 5,000,000 points
 
 The same settings and seed always give the same data.
@@ -45,7 +45,7 @@ def generate(n, d, k, seed, output):
 
 def main():
     parser = argparse.ArgumentParser(description="Generate K-means input data.")
-    parser.add_argument("--n", type=int, default=1_000_000, help="number of points")
+    parser.add_argument("--n", type=int, default=10_000_000, help="number of points")
     parser.add_argument("--d", type=int, default=4, help="values per point")
     parser.add_argument("--k", type=int, default=8, help="number of clusters")
     parser.add_argument("--seed", type=int, default=42, help="random seed")
